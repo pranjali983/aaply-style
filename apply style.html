@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Mesh Creative App</title>
+    <style>
+        :root {
+            --color1: #ff0080;
+            --color2: #7928ca;
+            --color3: #4299e1;
+            --color4: #48bb78;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
+        }
+
+        /* The Animated Mesh Container */
+        .gradient-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            filter: blur(100px); /* The magic that blends colors */
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: drift 20s infinite alternate;
+        }
+
+        .orb-1 { background: var(--color1); top: -10%; left: -10%; animation-duration: 15s; }
+        .orb-2 { background: var(--color2); bottom: -10%; right: -10%; animation-duration: 25s; }
+        .orb-3 { background: var(--color3); top: 20%; right: 10%; animation-duration: 18s; }
+        .orb-4 { background: var(--color4); bottom: 10%; left: 20%; animation-delay: -5s; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(200px, 100px) scale(1.2); }
+        }
+
+        /* The Content Layer */
+        .app-shell {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+        }
+
+        .creative-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pulse-btn {
+            margin-top: 2rem;
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .pulse-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <div class="app-shell">
+        <div class="creative-card">
+            <h1>Create.</h1>
+            <p>This layout uses Mesh Gradient simulation with extreme blurs and CSS animations.</p>
+            <button class="pulse-btn" onclick="alert('Stay Creative!')">Launch App</button>
+        </div>
+    </div>
+
+</body>
+</html>
